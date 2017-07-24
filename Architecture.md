@@ -12,7 +12,7 @@ The idea for this contract is to be the only part of the system that never chang
 
 This means token holdings by the DAO or any other interaction with other contracts is possible without any kind of migration.
 
-### Kernel 
+### Kernel 
 
 The Kernel is where the main logic for the DAO lives. It is responsible for dispatching functions to specific business logic. 
 
