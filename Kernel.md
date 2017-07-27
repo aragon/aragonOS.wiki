@@ -42,7 +42,7 @@ The idea is that a sender can make and `approve` for another address and in the 
 
 This allows the receiving end to transfer the tokens to itself and knowing that a given transaction payload came from an address that send a certain amount of tokens with it.
 
-#### ERC223
+#### ERC223
 
 [Still being discussed](https://github.com/ethereum/EIPs/issues/223) but the idea is that when ERC223 token transfers are made to a contract, it will execute a function in the receiving contract called `tokenFallback`. 
 
