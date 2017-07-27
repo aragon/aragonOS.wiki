@@ -28,7 +28,7 @@ The workflow for this would be:
 - Provide the signature and the payload to the entity that will dispatch the call on your behalf.
 - That entity will be able to execute the original payload on your behalf sending the payload and the signature values to `Kernel.preauthDispatch`
 
-### Token transactions
+### Token transactions
 
 We firmly believe that tokens should be able to be used as well as Ether for executing computation on smart contracts. We implemented these two methods for calling functions in Aragon DAOs by sending tokens to her.
 
