@@ -1,16 +1,22 @@
 # Updates to aragonOS and aragon-apps
 
 - Since:  01-04-2018 (`aragonOS@3.1.3`)
-- To:     18-09-2018 (`aragonOS@4.0.0-beta.1`)
+- To:     19-09-2018 (`aragonOS@4.0.0-beta.2`)
 
 Numerous improvements to both the underlying framework, [`aragonOS`](https://github.com/aragon/aragonOS),
-as well as the "official" applications built on top of it, [`aragon-apps`](https://github.com/aragon/aragon-apps/),
+as well as the "first-party" applications built on top of it, [`aragon-apps`](https://github.com/aragon/aragon-apps/),
 have been completed over the summer.
 
 At a future point in time, the information provided in this document will be
 available to developers under our [documentation website](https://hack.aragon.org).
 
+Frozen repos:
 
+- aragonOS: [audit-review-freeze](https://github.com/aragon/aragonOS/tree/audit-review-freeze) tag ([`05ee60d2`](https://github.com/aragon/aragonOS/tree/05ee60d20bf01e16b2012cf9e95a606a21b9a127))
+
+- aragon-apps: [audit-review-freeze](https://github.com/aragon/aragon-apps/tree/audit-review-freeze) tag ([`cb199980`](https://github.com/aragon/aragon-apps/tree/cb199980467c83e7645733c1c27036f9d7344f7b))
+
+https://github.com/aragon/aragon-apps/commit/cb199980467c83e7645733c1c27036f9d7344f7b
 ## `aragonOS@4`
 
 Efforts around `aragonOS@4.0.0` have focused on new concepts and interfaces
@@ -22,13 +28,13 @@ These introductions fall under two main categories:
 - Contract lifecycle guarantees; and
 - Application capabilities
 
-Lifecycle guarantees govern the stages of "life" a deployed contract may fall
+**Lifecycle guarantees** govern the stages of "life" a deployed contract may fall
 under, as well as their expected functionality at any given stage. Primarily,
 these guarantees should help avoid confusion over whether a certain contract
 can be used directly, or only as a base logic contract behind another proxy
 contract.
 
-Application capabilities are feature extensions available through `AragonApp`
+**Application capabilities** are feature extensions available through `AragonApp`
 that may extend functionality in a given way. These include:
 
 - ETH and token recoverability (**new**; enabled by default)
@@ -73,8 +79,10 @@ Not deployed ---> Base deployed (immediately petrified and assumed unusable)
 With `Petrifiable`, applications now **must** be initialized before they can be
 used, even if they had no use for initialization before.
 
-Any attempt at initializing or using the `AragonApp` should fail if the
-application developer has successfully secured their contract.
+Any attempt at initializing or using `AragonApp` base contracts should fail if the
+application developer has successfully secured their contract. By making base contracts
+unusable we can provide additional assurance that they will always be available and they
+cannot be self-destructed.
 
 Additionally, `aragonOS` provides a "backdoor" to `AragonApp` through
 `UnsafeAragonApp`, which disables this default protection to allow application
@@ -104,7 +112,7 @@ to receive ETH on native, gas-limited, `.send()`s and `.transfer()`s due to the
 gas calculations of `DelegateProxy`s. This functionality relied on the gas
 limit for a call.
 
-Afterwards, in `aragonOS@4.0.0-beta.`, we added the ability to enable and
+Afterwards, in `aragonOS@4.0.0-beta.1`, we added the ability to enable and
 disable ETH depositability inside apps, and disable it by default so that most
 application contracts would not behave differently based on the amount of gas
 sent to a call.
@@ -140,7 +148,8 @@ tokens being locked in an ususable contract.
 Apps **must** be connected to a `Kernel` instance for them to be usable, if they use the authorization checks properly (part of [changeset for `Petrifiable`](https://github.com/aragon/aragonOS/commit/1e4ce6cc26b293daf7f4187b4560c27082d2ddcc)).
 
 Apps instantiated through `Kernel.newAppInstance()` or
-`Kernel.newPinnedAppInstance()` can now be directly initialized
+`Kernel.newPinnedAppInstance()` can now be directly initialized by providing the calldata for
+the initialization call, which is executed right after the proxy is created
 ([changeset](https://github.com/aragon/aragonOS/pull/415/files)).
 
 The `Kernel` now uses an explicit two-level mapping for app namespacing rather
@@ -163,6 +172,7 @@ Important changes are highlighted in **bold**.
 
 Lists raw contract changes.
 
+- [`c7f001b`](https://github.com/aragon/aragonOS/commit/c7f001bdc3378415c498759b5248ab61174b470d) (18-09-2018): Fix visibility order for constants
 - [`88619af`](https://github.com/aragon/aragonOS/commit/88619aff9799993cd98f2501f42ac2684bc6535f) (05-09-2018): Optimize multiplication in `SafeMath64` and `SafeMath8`
 - [`7fca564`](https://github.com/aragon/aragonOS/commit/7fca564a0387a0a99eba5d100469796615367f39) (04-09-2018): Use `TimeHelpers` in `ACL`
 - **[`a56234e`](https://github.com/aragon/aragonOS/commit/a56234e3c0265878d5f105c6be2b81f2108f57d6) (04-09-2018): Allow depositable functionality to be enabled or disabled, and default to disabled**
@@ -216,7 +226,7 @@ A small migration guide for the apps is provided in [#422](https://github.com/ar
   is used
 - Changed import locations of `@aragon/os/contracts/lib/zeppelin/{token,math}`
   to be `@aragon/os/contracts/lib/{token,math}`
-- Removed token implementations (`StandardToken` and `MinimeToken`)
+- Removed token implementations (`StandardToken` and `MinimeToken`) from aragonOS
 - Apps inheriting from `AragonApp` are automatically petrified upon deployment,
   so any tests directly using the base contract will fail and need updating
   (e.g. `Finance` and `Survey`)
@@ -245,6 +255,10 @@ A small migration guide for the apps is provided in [#422](https://github.com/ar
 
 Base contract will be petrified on deployment.
 
+Depositing to the Finance's proxy is disabled, but assets can be deposited to the `finance.vault()`.
+
+Finance provides its own custom deposit functionality that creates a record and sends funds to the vault.
+
 **Changes**:
 
 - Depositing
@@ -267,7 +281,6 @@ Base contract will be petrified on deployment.
   - [`39c12b3`](https://github.com/aragon/aragon-apps/commit/39c12b359ba0a5bcdb81ab7ca975e3a72d1b0fb7) (18-09-2018): Make uint constants internal
   - [`c10c08d`](https://github.com/aragon/aragon-apps/commit/c10c08da2a56bbca9f4f6fff69bc0aab8723faea) (18-09-2018): Reorder state variables
   - [`9b75bc8`](https://github.com/aragon/aragon-apps/commit/9b75bc8b0b4c47b72a47a0e950af2b062315e312) (24-07-2018): Make fallback external
-  - [`0455890`](https://github.com/aragon/aragon-apps/commit/0455890259e0300d3a187b30c65e8e5830e0f291) (24-07-2018): Use `ERC20`-types instead of `address`
   - [`61335b8`](https://github.com/aragon/aragon-apps/commit/61335b8ccd656714defad1692cd33c8128be7ccb) (25-04-2018): Pass amount to `auth` check when executing recurring payment
   - [`a52f369`](https://github.com/aragon/aragon-apps/commit/a52f369d625657a0fc5fa5ec0c49f77d2a754bc6) (25-04-2018): Include amount in recorded transaction event
   - [`7b30e2c`](https://github.com/aragon/aragon-apps/commit/7b30e2cc46a18fd96ed7735e9d08f124a23cb156) (25-04-2018): Include payment repeat number in recorded transactions
