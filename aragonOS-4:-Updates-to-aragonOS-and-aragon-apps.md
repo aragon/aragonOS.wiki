@@ -8,7 +8,7 @@ as well as the "official" applications built on top of it, [`aragon-apps`](https
 have been completed over the summer.
 
 At a future point in time, the information provided in this document will be
-available to developers under our [documentation website](hack.aragon.org).
+available to developers under our [documentation website](https://hack.aragon.org).
 
 
 ## `aragonOS@4`
@@ -42,7 +42,7 @@ Lifecycle guarantees were partly available in `aragonOS@3` through the
 `Initializable` contract, which was included with `AragonApp`.
 
 `aragonOS@4` introduces `Petrifiable`, as well as `AutoPetrified`, (see
-[changeset](https://github.com/aragon/aragonOS/pull/355/files) to ensure that
+[changeset](https://github.com/aragon/aragonOS/pull/355/files)) to ensure that
 deployed base contracts are never utilizable. `Petrifiable` is built as an
 extension to `Initializable`, with the behaviour that contracts who are
 "petrified" can be assumed to be never initialized. `AutoPetrified` petrifies a
@@ -131,7 +131,7 @@ or receive ETH or tokens. For example, the `Token Manager` is meant to hold and
 control minted organization tokens, and so should prevent recoverability for
 those tokens. Another example is the `Vault`, which should prevent
 recoverability altogether when initialized. A further point of complexity is
-changing an app's the default recoverability capabilities based on its
+changing an app's default recoverability capabilities based on its
 lifecycle–`Finance` is recoverable only when not initialized, to avoid ETH or
 tokens being locked in an ususable contract.
 
@@ -334,7 +334,7 @@ Base contract will be petrified on deployment.
 **Changes**:
 
 - **[`a1050d9`](https://github.com/aragon/aragon-apps/commit/a1050d9c5a87800a68f95cabe85760ddf363cc50) (19-09-2018): Change voting thresholds to use strict inequality checks (rather than "or equal to" checks) to better mimic real world use cases**
-- **[`738387c`](https://github.com/aragon/aragon-apps/commit/738387c34d2e881fb2424b0cd08809e0a8ac73ec) (18-09-2018): Allow the required support threshold to be changed**
+- **[`738387c`](https://github.com/aragon/aragon-apps/commit/738387c34d2e881fb2424b0cd08809e0a8ac73ec) (18-09-2018): Allow the required support threshold to be changed**, needed for [Multisigs, when adding more addresses](https://github.com/aragon/aragon-apps/issues/270)
 - **[`d946356`](https://github.com/aragon/aragon-apps/commit/d94635648b30a60f3f8a84f4b8e338887ca0918a) (17-09-2018): Add parameter when creating a new vote whether it should automatically execute when possible**
 - [`79e9aec`](https://github.com/aragon/aragon-apps/commit/79e9aec2c5aca33cac207e6d50eb487140a1a8e9) (17-09-2018): Cosmetic reordering of quorum sanity checks
 - **[`a149c05`](https://github.com/aragon/aragon-apps/commit/a149c0580b9c449177ec74d0565651209a6ad8e5) (16-05-2018): Fixes for calculating if a vote passed its thresholds**
@@ -370,7 +370,7 @@ Finally, `aragonOS` also includes a number of factory contracts (`DAOFactory`,
 organizations for users. See `aragonOS/scripts/deploy-daofactory.js` for how
 these factories will be deployed.
 
-**For the most part,** we forsee most users interacting with only the deployed
+**For the most part,** we foresee most users interacting with only the deployed
 factories to create organizations through a web frontend. These factories will
 atomically and deterministically create, initialize, and set up permissions on
 the organization and its installed applications in one transaction, to avoid
