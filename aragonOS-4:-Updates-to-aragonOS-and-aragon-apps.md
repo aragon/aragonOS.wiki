@@ -180,7 +180,7 @@ Lists raw contract changes.
 - [`7d70ffe`](https://github.com/aragon/aragonOS/commit/7d70ffe8280045542f05a0ea82a771f685983247) (08-10-2018): `[Breaking]` Change `EVMScriptRegistry`'s executor storage to a mapping instead of an array
 - [`f67fa5d`](https://github.com/aragon/aragonOS/commit/f67fa5d9448c653cbc8f381172c5bed6fe6c4122) (08-10-2018): Use non-strict pragma for `KernelConstants` as it's inherited by `AragonApp`
 - [`7a5078a`](https://github.com/aragon/aragonOS/commit/7a5078a3fc854c970ea982f319592ff2ecb4aeaf) (28-09-2018): Add the ability to "burn" permission managers, so as to throw away or freeze a permission permanently
-- [`8d2f97d`](https://github.com/aragon/aragonOS/commit/8d2f97ddf7bb3d847acc483c13caad857a3996b0): `[Breaking]` Change `Repo`'s storage of versions to a mapping instead of an array
+- [`8d2f97d`](https://github.com/aragon/aragonOS/commit/8d2f97ddf7bb3d847acc483c13caad857a3996b0) (28-09-2018): `[Breaking]` Change `Repo`'s storage of versions to a mapping instead of an array
 - [`c7f001b`](https://github.com/aragon/aragonOS/commit/c7f001bdc3378415c498759b5248ab61174b470d) (18-09-2018): Fix visibility order for constants
 - [`88619af`](https://github.com/aragon/aragonOS/commit/88619aff9799993cd98f2501f42ac2684bc6535f) (05-09-2018): Optimize multiplication in `SafeMath64` and `SafeMath8`
 - [`7fca564`](https://github.com/aragon/aragonOS/commit/7fca564a0387a0a99eba5d100469796615367f39) (04-09-2018): Use `TimeHelpers` in `ACL`
