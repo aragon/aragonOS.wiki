@@ -211,7 +211,7 @@ Lists raw contract changes.
 - **[`be4522b`](https://github.com/aragon/aragonOS/commit/be4522b264d2224279fbfe582f424f3c6c8d3c9b) (06-06-2018): [`Breaking`] Remove `DelegateScript` and `DeployDelegateScript` executors**
 - [`b127811`](https://github.com/aragon/aragonOS/commit/b12781134497f1721d2333d36671011fd4936508) (24-04-2018): Use hardcoded constants instead of `keccak`ing strings to save gas
 - [`2e77439`](https://github.com/aragon/aragonOS/commit/2e774396a204b1de5f65c1f24941d24711bb04f5) (15-05-2018): `[Breaking]` Fix incorrect role hashes in APM apps
-- [`b8691e9`](https://github.com/aragon/aragonOS/commit/b8691e99363d3253df7fa9baf93023b4e45bbeca) (14-04-2018): Emit app IDs in new app proxy event
+- [`b8691e9`](https://github.com/aragon/aragonOS/commit/b8691e99363d3253df7fa9baf93023b4e45bbeca) (14-04-2018): `[Breaking]` Emit app IDs in new app proxy event
 - **[`5f24c49`](https://github.com/aragon/aragonOS/commit/5f24c49656ee94edceaa9afede1314f182413f8b) (14-05-2018): Depositable proxies and escape hatches for recoverability**
 - [`9b1bdd2`](https://github.com/aragon/aragonOS/commit/9b1bdd2f4277d45b7b27addbee63db5b4d0c3dbc) (15-04-2018): Remove unnecessary reimplementation of fallback in `AppProxyPinned`
 - [`19e386e`](https://github.com/aragon/aragonOS/commit/19e386eba747a18cc8835619ded90fdebb356fb6) (15-04-2018): Minor gas improvements
