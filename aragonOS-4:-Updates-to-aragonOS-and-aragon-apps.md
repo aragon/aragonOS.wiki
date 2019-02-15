@@ -1,5 +1,7 @@
 # Updates to aragonOS and aragon-apps
 
+## **NOTE**: A [migration guide](https://hack.aragon.org/docs/aragonos-4-migration) and [updated documentation](https://hack.aragon.org/docs/aragonos-ref) are available on [hack.aragon.org](https://hack.aragon.org)
+
 - Since:  01-04-2018 (`@aragon/os@3.1.3`)
 - To:     25-10-2018 (`@aragon/os@4.0.0`)
 
